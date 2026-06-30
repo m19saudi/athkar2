@@ -7,6 +7,8 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>تطبيق الأذكار | Azkar App</title>
+    
+    <!-- الأيقونات الرسمية للاختصار -->
     <link
       rel="icon"
       type="image/png"
@@ -16,9 +18,7 @@
       rel="apple-touch-icon"
       href="https://athkarapp.com/images/athkarLogo.png"
     />
-    <link rel="manifest" href="manifest.json" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
+    
     <link
       href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap"
       rel="stylesheet"
@@ -226,10 +226,6 @@
     <script>
       let pTimes = null;
 
-/* =========================
-   📿 بيانات الأذكار
-========================= */
-
 const MORNING_DATA = [
   { t: "آية الكرسي: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ..", g: 1 },
   { t: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم: قُلْ هُوَ ٱللَّهُ أَحَدٌ..", g: 3 },
@@ -260,7 +256,7 @@ const EVENING_DATA = [
   { t: "أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ وأبوء لك بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت", g: 1 },
   { t: "اللهم إني أسالك العافية في الدنيا والآخرة، اللهم إني أسالك العفو والعافية في ديني ودنياي وأهلي ومالي", g: 1 },
   { t: "اللهم استر عوراتي، وآمن روعاتي، اللهم احفظني من بين يدي ومن خلفي، وعن يميني وعن شمالي ومن فوقي، وأعوذ بعظمتك أن أغتال من تحتي", g: 1 },
-  { t: "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير", g: 1 },
+  { t: "أمسينا وأمسى الملك لله، والحمد لله, لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير", g: 1 },
   { t: "رب أسالك خير مافي هذه الليلة وخير ما بعدها، وأعوذ بك من شر مافي هذه الليلة وشر مابعدها", g: 1 },
   { t: "رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر", g: 1 },
   { t: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم", g: 3 },
@@ -274,90 +270,53 @@ const EVENING_DATA = [
 
 const MOSQUE_DATA = [
   { t: "أَسْـتَغْفِرُ الله", g: 3 },
-
   { t: "اللّهُـمَّ أَنْـتَ السَّلامُ ، وَمِـنْكَ السَّلام ، تَبارَكْتَ يا ذا الجَـلالِ وَالإِكْـرام", g: 1 },
-
   { t: "لا إلهَ إلاّ اللّهُ وحدَهُ لا شريكَ لهُ، لهُ المُـلْكُ ولهُ الحَمْد، وهوَ على كلّ شَيءٍ قَدير", g: 1 },
-
-  { t: "لا حَـوْلَ وَلا قـوَّةَ إِلاّ بِاللهِ، لا إلهَ إلاّ اللّـه، وَلا نَعْـبُـدُ إِلاّ إيّـاه, لَهُ النِّعْـمَةُ وَلَهُ الفَضْل وَلَهُ الثَّـناءُ الحَـسَن", g: 1 },
+  { t: "لا حَـولَ وَلا قـوَّةَ إِلاّ بِاللهِ، لا إلهَ إلاّ اللّـه، وَلا نَعْـبُـدُ إِلاّ إيّـاه, لَهُ النِّعْـمَةُ وَلَهُ الفَضْل وَلَهُ الثَّـناءُ الحَـسَن", g: 1 },
   { t: "لا إلهَ إلاّ اللّهُ مخْلِصـينَ لَـهُ الدِّينَ وَلَوْ كَـرِهَ الكـافِرون", g: 1 },
-
-
   { t: "اللّهُـمَّ لا مانِعَ لِما أَعْطَـيْت، وَلا مُعْطِـيَ لِما مَنَـعْت، وَلا يَنْفَـعُ ذا الجَـدِّ مِنْـكَ الجَـد", g: 1 },
-
-    // 👇 إضافاتك
   { t: "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", g: 1 },
-
   { t: "سُـبْحانَ اللهِ", g: 33 },
   { t: "الحَمْـدُ لله", g: 33 },
   { t: "اللهُ أكْـبَر", g: 33 },
   { t: "لا إلهَ إلاّ اللّهُ وَحْـدَهُ لا شريكَ لهُ، لهُ الملكُ ولهُ الحَمْد، وهُوَ على كُلّ شَيءٍ قَـدير", g: 1 },
-
-   { t: `أَعُوذُ بِاللهِ مِنْ الشَّيْطَانِ الرَّجِيمِ
+  { t: `أَعُوذُ بِاللهِ مِنْ الشَّيْطَانِ الرَّجِيمِ
 اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ.`, g: 1 },
-
   { t: `بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم
 قُلْ هُوَ ٱللَّهُ أَحَدٌ، ٱللَّهُ ٱلصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ.`, g: 1 },
-
   { t: `بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم
 قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ، مِن شَرِّ مَا خَلَقَ، وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ،
 وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ، وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ.`, g: 1 },
-
   { t: `بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم
 قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ، مَلِكِ ٱلنَّاسِ، إِلَٰهِ ٱلنَّاسِ، مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ،
  ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ، مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ.`, g: 1 }
 ];
 
-
-/* =========================
-   🧠 الحالة (State)
-========================= */
-
 let state = {
   tasbeeh: parseInt(localStorage.getItem('t_v')) || 0,
-
   m_counts: JSON.parse(localStorage.getItem('m_c')) || new Array(MORNING_DATA.length).fill(0),
   e_counts: JSON.parse(localStorage.getItem('e_c')) || new Array(EVENING_DATA.length).fill(0),
   ms_counts: JSON.parse(localStorage.getItem('ms_c')) || new Array(MOSQUE_DATA.length).fill(0),
-
   theme: localStorage.getItem('theme') || 'light',
   t_style: localStorage.getItem('t_style') || 'ring',
-
   showWidget: localStorage.getItem('show_w') === 'true',
   wStyle: localStorage.getItem('w_style_pref') || 'new',
-
   vibrate: localStorage.getItem('vibrate_on') !== 'false'
 };
 
-/* =========================
-   🔄 مزامنة الأطوال
-========================= */
-
-if (state.m_counts.length !== MORNING_DATA.length)
-  state.m_counts = new Array(MORNING_DATA.length).fill(0);
-
-if (state.e_counts.length !== EVENING_DATA.length)
-  state.e_counts = new Array(EVENING_DATA.length).fill(0);
-
-if (state.ms_counts.length !== MOSQUE_DATA.length)
-  state.ms_counts = new Array(MOSQUE_DATA.length).fill(0);
-
-/* =========================
-   🚀 بدء التشغيل
-========================= */
+if (state.m_counts.length !== MORNING_DATA.length) state.m_counts = new Array(MORNING_DATA.length).fill(0);
+if (state.e_counts.length !== EVENING_DATA.length) state.e_counts = new Array(EVENING_DATA.length).fill(0);
+if (state.ms_counts.length !== MOSQUE_DATA.length) state.ms_counts = new Array(MOSQUE_DATA.length).fill(0);
 
 window.onload = () => {
   const today = new Date().toLocaleDateString();
-  // 1. تصفير أذكار المسجد دائماً عند فتح التطبيق (بكل بساطة)
-   state.ms_counts = new Array(MOSQUE_DATA.length).fill(0);
+  state.ms_counts = new Array(MOSQUE_DATA.length).fill(0);
   localStorage.setItem('ms_c', JSON.stringify(state.ms_counts));
 
-  // 2. تصفير أذكار الصباح والمساء فقط إذا تغير التاريخ (مرة واحدة في اليوم)
   if (localStorage.getItem('last_use_date') !== today) {
     state.m_counts = new Array(MORNING_DATA.length).fill(0);
     state.e_counts = new Array(EVENING_DATA.length).fill(0);
     state.ms_counts = new Array(MOSQUE_DATA.length).fill(0);
-
     localStorage.setItem('m_c', JSON.stringify(state.m_counts));
     localStorage.setItem('e_c', JSON.stringify(state.e_counts));
     localStorage.setItem('ms_c', JSON.stringify(state.ms_counts));
@@ -382,9 +341,7 @@ window.onload = () => {
   setInterval(tick, 1000);
 };
 
-
-
-function jump(i) {        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));        document.getElementById(`s${i}`).classList.add('active');        document.querySelectorAll('.tab').forEach((t, idx) => t.classList.toggle('active', idx === i));        document.getElementById('main-container').scrollTop = 0;    }    async function fetchPrayers() {        const url = 'https://api.aladhan.com/v1/timingsByCity?city=Al%20Mubarraz&country=Saudi%20Arabia&method=4';        try {            const res = await fetch(url);            const data = await res.json();            pTimes = data.data.timings;            const h = data.data.date.hijri;            document.getElementById('hijri-status').innerText = h.day + " " + h.month.ar + " " + h.year + " هـ";            updateWidget();        } catch(e) { document.getElementById('hijri-status').innerText = "خطأ في الاتصال"; }    }    function tick() {        updateDateDisplay();        if(pTimes) { updateCountdown(); updateWidget(); renderPrayerList(); }    }    function updateWidget() {        if (!pTimes) return;        const labels = {Fajr:'الفجر', Dhuhr:'الظهر', Asr:'العصر', Maghrib:'المغرب', Isha:'العشاء'};        const iqamaMins = {Fajr:15, Dhuhr:15, Asr:15, Maghrib:10, Isha:10};        const now = new Date(); const keys = Object.keys(labels);        let nextP = getNextPrayer(now, keys, labels);        const container = document.getElementById('modern-widget-content');                document.getElementById('btn-style-new').classList.toggle('active', state.wStyle === 'new');        document.getElementById('btn-style-old').classList.toggle('active', state.wStyle === 'old');        let currentInIqama = null;        for (let k of keys) {            const [h, m] = pTimes[k].split(':');            const pTime = new Date(); pTime.setHours(h, m, 0);            const iqamaTime = new Date(pTime.getTime() + iqamaMins[k] * 60000);            if (now >= pTime && now < iqamaTime) {                currentInIqama = { k: k, name: labels[k], iqamaTime: iqamaTime, pTimeStr: pTimes[k] };                break;            }        }        if (state.wStyle === 'old') {            let html = `<div style="display:flex; justify-content:space-between; text-align:center">`;            keys.forEach(k => {                const isCurr = currentInIqama && k === currentInIqama.k;                html += `<div style="display:flex; flex-direction:column; ${isCurr?'background:rgba(230,57,70,0.1);padding:5px;border-radius:8px':''}">                    <span style="font-size:0.8rem; opacity:0.6">${labels[k]}</span>                    <b style="color:var(--primary)">${format12(pTimes[k])}</b>                </div>`;            });            container.innerHTML = html + `</div>`;        } else {            let headerHtml = "";            if (currentInIqama) {                const diff = Math.floor((currentInIqama.iqamaTime - now) / 1000);                const mm = Math.floor(diff / 60); const ss = diff % 60;                headerHtml = `<div class="next-p-header"><div class="next-p-label" style="color:#D93025; font-weight:bold">حان وقت ${currentInIqama.name}</div><div class="next-p-time" style="color:#D93025">${format12(currentInIqama.pTimeStr)}</div><div style="font-size:0.9rem; opacity:0.8">باقي للإقامة: ${mm}:${ss < 10 ? '0'+ss : ss}</div></div>`;            } else {                headerHtml = `<div class="next-p-header"><div class="next-p-label">الصلاة القادمة: صلاة ${nextP.n}</div><div class="next-p-time">${format12(pTimes[nextP.k])}</div></div>`;            }            let rowsHtml = '<div style="display:flex; flex-direction:column; gap:10px">';            keys.forEach(k => {                const isActive = currentInIqama ? (k === currentInIqama.k) : (k === nextP.k);                const [h, m] = pTimes[k].split(':');                const pDate = new Date(); pDate.setHours(h, m, 0);                const iqDate = new Date(pDate.getTime() + iqamaMins[k] * 60000);                const iqStr = iqDate.toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'});                rowsHtml += `<div class="p-row ${isActive?'active':''}">                    <div style="display:flex; flex-direction:column"><span class="p-name">${labels[k]}</span><span class="p-iqama">الإقامة: ${iqStr}</span></div>                    <span class="p-time">${format12(pTimes[k])}</span>                </div>`;            });            container.innerHTML = headerHtml + rowsHtml + '</div>';        }    }    function getNextPrayer(now, keys, labels) {        for (let k of keys) {            const [h, m] = pTimes[k].split(':');            const d = new Date(); d.setHours(h, m, 0);            if (d > now) return {n: labels[k], t: d, k: k};        }        const [h, m] = pTimes.Fajr.split(':');        const d = new Date(); d.setDate(d.getDate()+1); d.setHours(h, m, 0);        return {n: 'الفجر', t: d, k: 'Fajr'};    }    function updateCountdown() {        if(!pTimes) return;        const now = new Date(); const labels = {Fajr:'الفجر', Dhuhr:'الظهر', Asr:'العصر', Maghrib:'المغرب', Isha:'العشاء'};        const iqamaMins = {Fajr:15, Dhuhr:15, Asr:15, Maghrib:10, Isha:10};        const keys = Object.keys(labels);        let displayNode = document.getElementById('next-prayer-countdown');        let currentInIqama = null;        for (let k of keys) {            const [h, m] = pTimes[k].split(':');            const pTime = new Date(); pTime.setHours(h, m, 0);            const iqamaTime = new Date(pTime.getTime() + iqamaMins[k] * 60000);            if (now >= pTime && now < iqamaTime) { currentInIqama = { name: labels[k], time: iqamaTime }; break; }        }        if (currentInIqama) {            const diff = Math.floor((currentInIqama.time - now) / 1000);            const mm = Math.floor(diff / 60); const ss = diff % 60;            displayNode.innerHTML = `<span style="color:#D93025">وقت صلاة ${currentInIqama.name}</span> • الإقامة خلال ${mm}:${ss < 10 ? '0'+ss : ss}`;        } else {            const next = getNextPrayer(now, keys, labels);            const diff = Math.floor((next.t - now) / 1000);            const hh = Math.floor(diff / 3600);            const mm = Math.floor((diff % 3600) / 60).toString().padStart(2, '0');            const ss = (diff % 60).toString().padStart(2, '0');            displayNode.innerText = `صلاة ${next.n} خلال ${hh > 0 ? hh + ':' : ''}${mm}:${ss}`;        }    }    function setWStyle(s) { state.wStyle = s; localStorage.setItem('w_style_pref', s); updateWidget(); }    function toggleWidgetView() { state.showWidget = document.getElementById('widget-toggle').checked; localStorage.setItem('show_w', state.showWidget); updateWidgetVisibility(); }    function updateWidgetVisibility() { document.getElementById('home-prayer-widget').classList.toggle('hidden', !state.showWidget); }    function renderPrayerList() {        const container = document.getElementById('prayer-list');        const labels = {Fajr:'الفجر', Dhuhr:'الظهر', Asr:'العصر', Maghrib:'المغرب', Isha:'العشاء'};        const iqamaMins = {Fajr:15, Dhuhr:15, Asr:15, Maghrib:10, Isha:10};        const now = new Date(); const keys = Object.keys(labels);        let nextP = getNextPrayer(now, keys, labels);        let html = '';        keys.forEach(k => {             const [h, m] = pTimes[k].split(':');            const pDate = new Date(); pDate.setHours(h, m, 0);            const iqDate = new Date(pDate.getTime() + iqamaMins[k] * 60000);            const iqStr = iqDate.toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'});            html += `<div class="p-row ${k===nextP.k?'active':''}">                <div style="display:flex; flex-direction:column"><span class="p-name">${labels[k]}</span><span class="p-iqama">الإقامة: ${iqStr}</span></div>                <b class="p-time">${format12(pTimes[k])}</b>            </div>`;         });        container.innerHTML = html;    }    function renderAzkar(type, data, counts) {        const c = document.getElementById(`${type}-list`);        c.innerHTML = '';        data.forEach((z, i) => {            const div = document.createElement('div');            const isDone = counts[i] >= z.g;            div.className = `zikr-item ${isDone ? 'completed' : ''}`;            div.innerHTML = `<p>${z.t}</p><button class="green-btn" onclick="incZ('${type}',${i})">${counts[i]} / ${z.g}</button>`;            c.appendChild(div);        });    }    function incZ(type, i) {        let countsKey = type==='morning'?'m_c':(type==='evening'?'e_c':'ms_c');        let counts = type==='morning'?state.m_counts:(type==='evening'?state.e_counts:state.ms_counts);        let data = type==='morning'?MORNING_DATA:(type==='evening'?EVENING_DATA:MOSQUE_DATA);        if(counts[i] < data[i].g) {            counts[i]++;            localStorage.setItem(countsKey, JSON.stringify(counts));            renderAzkar(type, data, counts);            if(state.vibrate && navigator.vibrate) navigator.vibrate(35);        }    }    function tapTasbeeh() {        state.tasbeeh++; const goal = parseInt(document.getElementById('t-goal').value);        if(state.tasbeeh > goal) state.tasbeeh = 1;        updateTasbeehUI(); localStorage.setItem('t_v', state.tasbeeh);        if(state.vibrate && navigator.vibrate) navigator.vibrate(45);    }    function updateTasbeehUI() {        const goal = parseInt(document.getElementById('t-goal').value);        document.querySelectorAll('.counter-val').forEach(el => el.innerText = state.tasbeeh);        const offset = 283 - (Math.min(state.tasbeeh, goal) / goal) * 283;        document.getElementById('ring-progress').style.strokeDashoffset = offset;    }    function toggleTasbeehStyle() { state.t_style = state.t_style === 'ring' ? 'number' : 'ring'; localStorage.setItem('t_style', state.t_style); applyTasbeehStyle(); }    function applyTasbeehStyle() { document.getElementById('style-ring').classList.toggle('hidden', state.t_style !== 'ring'); document.getElementById('style-number').classList.toggle('hidden', state.t_style !== 'number'); }    function resetTasbeeh() { state.tasbeeh = 0; updateTasbeehUI(); localStorage.setItem('t_v', 0); }    function toggleTheme() { state.theme = state.theme === 'light' ? 'dark' : 'light'; document.body.setAttribute('data-theme', state.theme); localStorage.setItem('theme', state.theme); }    function toggleVibration() { state.vibrate = !state.vibrate; localStorage.setItem('vibrate_on', state.vibrate); updateVibrationUI(); if(state.vibrate && navigator.vibrate) navigator.vibrate(50); }    function updateVibrationUI() { document.getElementById('vib-icon').innerText = state.vibrate ? "" : "🔇"; }    function format12(t) { if(!t) return ""; let [h, m] = t.split(':'); let s = h >= 12 ? 'م' : 'ص'; h = h % 12 || 12; return `${h}:${m} ${s}`; }    function updateDateDisplay() { const now = new Date(); document.getElementById('display-date').innerText = now.toLocaleDateString('ar-SA', {weekday:'long', day:'numeric', month:'long'}); }
+function jump(i) {        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));        document.getElementById(`s${i}`).classList.add('active');        document.querySelectorAll('.tab').forEach((t, idx) => t.classList.toggle('active', idx === i));        document.getElementById('main-container').scrollTop = 0;    }    async function fetchPrayers() {        const url = 'https://api.aladhan.com/v1/timingsByCity?city=Al%20Mubarraz&country=Saudi%20Arabia&method=4';        try {            const res = await fetch(url);            const data = await res.json();            pTimes = data.data.timings;            const h = data.data.date.hijri;            document.getElementById('hijri-status').innerText = h.day + " " + h.month.ar + " " + h.year + " هـ";            updateWidget();        } catch(e) { document.getElementById('hijri-status').innerText = "خطأ في الاتصال"; }    }    function tick() {        updateDateDisplay();        if(pTimes) { updateCountdown(); updateWidget(); renderPrayerList(); }    }    function updateWidget() {        if (!pTimes) return;        const labels = {Fajr:'الفجر', Dhuhr:'الظهر', Asr:'العصر', Maghrib:'المغرب', Isha:'العشاء'};        const iqamaMins = {Fajr:15, Dhuhr:15, Asr:15, Maghrib:10, Isha:10};        const now = new Date(); const keys = Object.keys(labels);        let nextP = getNextPrayer(now, keys, labels);        const container = document.getElementById('modern-widget-content');                document.getElementById('btn-style-new').classList.toggle('active', state.wStyle === 'new');        document.getElementById('btn-style-old').classList.toggle('active', state.wStyle === 'old');        let currentInIqama = null;        for (let k of keys) {            const [h, m] = pTimes[k].split(':');            const pTime = new Date(); pTime.setHours(h, m, 0);            const iqamaTime = new Date(pTime.getTime() + iqamaMins[k] * 60000);            if (now >= pTime && now < iqamaTime) {                currentInIqama = { k: k, name: labels[k], iqamaTime: iqamaTime, pTimeStr: pTimes[k] };                break;            }        }        if (state.wStyle === 'old') {            let html = `<div style="display:flex; justify-content:space-between; text-align:center">`;            keys.forEach(k => {                const isCurr = currentInIqama && k === currentInIqama.k;                html += `<div style="display:flex; flex-direction:column; ${isCurr?'background:rgba(230,57,70,0.1);padding:5px;border-radius:8px':''}">                    <span style="font-size:0.8rem; opacity:0.6">${labels[k]}</span>                    <b style="color:var(--primary)">${format12(pTimes[k])}</b>                </div>`;            });            container.innerHTML = html + `</div>`;        } else {            let headerHtml = "";            if (currentInIqama) {                const diff = Math.floor((currentInIqama.iqamaTime - now) / 1000);                const mm = Math.floor(diff / 60); const ss = diff % 60;                headerHtml = `<div class="next-p-header"><div class="next-p-label" style="color:#D93025; font-weight:bold">حان وقت ${currentInIqama.name}</div><div class="next-p-time" style="color:#D93025">${format12(currentInIqama.pTimeStr)}</div><div style="font-size:0.9rem; opacity:0.8">باقي للإقامة: ${mm}:${ss < 10 ? '0'+ss : ss}</div></div>`;            } else {                headerHtml = `<div class="next-p-header"><div class="next-p-label">الصلاة القادمة: صلاة ${nextP.n}</div><div class="next-p-time">${format12(pTimes[nextP.k])}</div></div>`;            }            let rowsHtml = '<div style="display:flex; flex-direction:column; gap:10px">';            keys.forEach(k => {                const isActive = currentInIqama ? (k === currentInIqama.k) : (k === nextP.k);                const [h, m] = pTimes[k].split(':');                const pDate = new Date(); pDate.setHours(h, m, 0);                const iqDate = new Date(pDate.getTime() + iqamaMins[k] * 60000);                const iqStr = iqDate.toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'});                rowsHtml += `<div class="p-row ${isActive?'active':''}">                    <div style="display:flex; flex-direction:column"><span class="p-name">${labels[k]}</span><span class="p-iqama">الإقامة: ${iqStr}</span></div>                    <span class="p-time">${format12(pTimes[k])}</span>                </div>`;            });            container.innerHTML = headerHtml + rowsHtml + '</div>';        }    }    function getNextPrayer(now, keys, labels) {        for (let k of keys) {            const [h, m] = pTimes[k].split(':');            const d = new Date(); d.setHours(h, m, 0);            if (d > now) return {n: labels[k], t: d, k: k};        }        const [h, m] = pTimes.Fajr.split(':');        const d = new Date(); d.setDate(d.getDate()+1); d.setHours(h, m, 0);        return {n: 'الفجر', t: d, k: 'Fajr'};    }    function updateCountdown() {        if(!pTimes) return;        const now = new Date(); const labels = {Fajr:'الفجر', Dhuhr:'الظهر', Asr:'العصر', Maghrib:'المغرب', Isha:'العشاء'};        const iqamaMins = {Fajr:15, Dhuhr:15, Asr:15, Maghrib:10, Isha:10};        const keys = Object.keys(labels);        let displayNode = document.getElementById('next-prayer-countdown');        let currentInIqama = null;        for (let k of keys) {            const [h, m] = pTimes[k].split(':');            const pTime = new Date(); pTime.setHours(h, m, 0);            const iqamaTime = new Date(pTime.getTime() + iqamaMins[k] * 60000);            if (now >= pTime && now < iqamaTime) { currentInIqama = { name: labels[k], time: iqamaTime }; break; }        }        if (currentInIqama) {            const diff = Math.floor((currentInIqama.time - now) / 1000);            const mm = Math.floor(diff / 60); const ss = diff % 60;            displayNode.innerHTML = `<span style="color:#D93025">وقت صلاة ${currentInIqama.name}</span> • الإقامة خلال ${mm}:${ss < 10 ? '0'+ss : ss}`;        } else {            const next = getNextPrayer(now, keys, labels);            const diff = Math.floor((next.t - now) / 1000);            const hh = Math.floor(diff / 3600);            const mm = Math.floor((diff % 3600) / 60).toString().padStart(2, '0');            const ss = (diff % 60).toString().padStart(2, '0');            displayNode.innerText = `صلاة ${next.n} خلال ${hh > 0 ? hh + ':' : ''}${mm}:${ss}`;        }    }    function setWStyle(s) { state.wStyle = s; localStorage.setItem('w_style_pref', s); updateWidget(); }    function toggleWidgetView() { state.showWidget = document.getElementById('widget-toggle').checked; localStorage.setItem('show_w', state.showWidget); updateWidgetVisibility(); }    function updateWidgetVisibility() { document.getElementById('home-prayer-widget').classList.toggle('hidden', !state.showWidget); }    function renderPrayerList() {        const container = document.getElementById('prayer-list');        const labels = {Fajr:'الفجر', Dhuhr:'الظهر', Asr:'العصر', Maghrib:'المغرب', Isha:'العشاء'};        const iqamaMins = {Fajr:15, Dhuhr:15, Asr:15, Maghrib:10, Isha:10};        const now = new Date(); const keys = Object.keys(labels);        let nextP = getNextPrayer(now, keys, labels);        let html = '';        keys.forEach(k => {             const [h, m] = pTimes[k].split(':');            const pDate = new Date(); pDate.setHours(h, m, 0);            const iqDate = new Date(pDate.getTime() + iqamaMins[k] * 60000);            const iqStr = iqDate.toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'});            html += `<div class="p-row ${k===nextP.k?'active':''}">                <div style="display:flex; flex-direction:column"><span class="p-name">${labels[k]}</span><span class="p-iqama">الإقامة: ${iqStr}</span></div>                <b class="p-time">${format12(pTimes[k])}</b>            </div>`;         });        container.innerHTML = html;    }    function renderAzkar(type, data, counts) {        const c = document.getElementById(`${type}-list`);        c.innerHTML = '';        data.forEach((z, i) => {            const div = document.createElement('div');            const isDone = counts[i] >= z.g;            div.className = `zikr-item ${isDone ? 'completed' : ''}`;            div.innerHTML = `<p>${z.t}</p><button class="green-btn" onclick="incZ('${type}',${i})">${counts[i]} / ${z.g}</button>`;            c.appendChild(div);        });    }    function incZ(type, i) {        let countsKey = type==='morning'?'m_c':(type==='evening'?'e_c':'ms_c');        let counts = type==='morning'?state.m_counts:(type==='evening'?state.e_counts:state.ms_counts);        let data = type==='morning'?MORNING_DATA:(type==='evening'?EVEN_DATA:MOSQUE_DATA);        if(counts[i] < data[i].g) {            counts[i]++;            localStorage.setItem(countsKey, JSON.stringify(counts));            renderAzkar(type, data, counts);            if(state.vibrate && navigator.vibrate) navigator.vibrate(35);        }    }    function tapTasbeeh() {        state.tasbeeh++; const goal = parseInt(document.getElementById('t-goal').value);        if(state.tasbeeh > goal) state.tasbeeh = 1;        updateTasbeehUI(); localStorage.setItem('t_v', state.tasbeeh);        if(state.vibrate && navigator.vibrate) navigator.vibrate(45);    }    function updateTasbeehUI() {        const goal = parseInt(document.getElementById('t-goal').value);        document.querySelectorAll('.counter-val').forEach(el => el.innerText = state.tasbeeh);        const offset = 283 - (Math.min(state.tasbeeh, goal) / goal) * 283;        document.getElementById('ring-progress').style.strokeDashoffset = offset;    }    function toggleTasbeehStyle() { state.t_style = state.t_style === 'ring' ? 'number' : 'ring'; localStorage.setItem('t_style', state.t_style); applyTasbeehStyle(); }    function applyTasbeehStyle() { document.getElementById('style-ring').classList.toggle('hidden', state.t_style !== 'ring'); document.getElementById('style-number').classList.toggle('hidden', state.t_style !== 'number'); }    function resetTasbeeh() { state.tasbeeh = 0; updateTasbeehUI(); localStorage.setItem('t_v', 0); }    function toggleTheme() { state.theme = state.theme === 'light' ? 'dark' : 'light'; document.body.setAttribute('data-theme', state.theme); localStorage.setItem('theme', state.theme); }    function toggleVibration() { state.vibrate = !state.vibrate; localStorage.setItem('vibrate_on', state.vibrate); updateVibrationUI(); if(state.vibrate && navigator.vibrate) navigator.vibrate(50); }    function updateVibrationUI() { document.getElementById('vib-icon').innerText = state.vibrate ? "" : "🔇"; }    function format12(t) { if(!t) return ""; let [h, m] = t.split(':'); let s = h >= 12 ? 'م' : 'ص'; h = h % 12 || 12; return `${h}:${m} ${s}`; }    function updateDateDisplay() { const now = new Date(); document.getElementById('display-date').innerText = now.toLocaleDateString('ar-SA', {weekday:'long', day:'numeric', month:'long'}); }
     </script>
   </body>
 </html>
